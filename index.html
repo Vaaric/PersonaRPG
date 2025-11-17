@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha Persona RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="header">
+      <div class="portrait">Retrato</div>
+      <div class="header-text">
+        <input aria-label="Nome do personagem" class="title" value="Seto Kaiba" />
+        <input aria-label="Frase do personagem" class="subtitle" value="Eu sou um paciente assassino que sempre mata." />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="class-level">
+          <span class="label">Classe</span>
+          <span class="value">Dragon</span>
+        </div>
+        <div class="class-level">
+          <span class="label">LV</span>
+          <span class="value" id="level-value">01</span>
+        </div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-label">
+          <span>HP</span>
+          <span id="hp-text"></span>
+          <span class="badge" id="hp-bonus-badge">Bônus de HP</span>
+        </div>
+        <div class="bar persona-card">
+          <button class="ghost" id="hp-minus">-</button>
+          <div class="bar-track">
+            <div class="bar-fill" id="hp-fill"></div>
+            <input type="range" min="0" max="100" value="100" id="hp-slider" aria-label="HP" />
+          </div>
+          <button class="ghost" id="hp-plus">+</button>
+        </div>
+      </div>
+
+      <div class="stat-block">
+        <div class="stat-label">
+          <span>AC</span>
+          <span id="ac-text"></span>
+        </div>
+        <div class="bar persona-card">
+          <button class="ghost" id="ac-cycle">Marcar</button>
+          <div class="bar-track">
+            <div class="bar-fill ac" id="ac-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="status-panel persona-card">
+        <div class="panel-title">Status</div>
+        <div class="status-grid" id="status-grid"></div>
+      </section>
+
+      <nav class="menu persona-card">
+        <button class="menu-btn" data-panel="demons">Demons</button>
+        <button class="menu-btn" data-panel="equip">Equipamentos</button>
+        <button class="menu-btn" data-panel="inventory">Inventário</button>
+        <button class="menu-btn" data-panel="arcane">Arcano</button>
+      </nav>
+
+      <section class="panel persona-card" id="panel-demons">
+        <div class="panel-title">Demons</div>
+        <div class="demon-grid" id="demon-grid"></div>
+      </section>
+
+      <section class="panel persona-card overlay" id="panel-equip">
+        <div class="panel-header">
+          <div class="panel-title">Equipamentos</div>
+          <button class="close" data-close="equip">X</button>
+        </div>
+        <div class="equip-list" id="equip-list"></div>
+      </section>
+
+      <section class="panel persona-card overlay" id="panel-inventory">
+        <div class="panel-header">
+          <div class="panel-title">Inventário</div>
+          <button class="close" data-close="inventory">X</button>
+        </div>
+        <div class="inventory-list" id="inventory-list"></div>
+        <button class="menu-btn add-item" id="add-item">+ Item</button>
+      </section>
+
+      <section class="panel persona-card overlay" id="panel-arcane">
+        <div class="panel-header">
+          <div class="panel-title">Arcano – O Mundo</div>
+          <button class="close" data-close="arcane">X</button>
+        </div>
+        <div class="arcane-body">
+          <div class="arcane-card">Carta</div>
+          <div class="arcane-text">
+            <p>Ao realizar um acerto crítico, ganha “Plenitude”. Plenitude pode ser convertida em +1 em qualquer teste futuro. Acumula até 3.</p>
+            <div class="plenitude">
+              <span>Plenitude:</span>
+              <button class="ghost" id="plenitude-minus">-</button>
+              <span id="plenitude-value">0</span>
+              <button class="ghost" id="plenitude-plus">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
